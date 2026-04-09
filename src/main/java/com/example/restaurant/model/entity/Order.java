@@ -1,75 +1,73 @@
 package com.example.restaurant.model.entity;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.HashMap;
 import java.util.Map;
 
-import org.antlr.v4.runtime.misc.NotNull;
-
+import com.example.restaurant.model.entity.Table;
+import com.example.restaurant.model.entity.Staff;
 import com.example.restaurant.model.enums.OrderStatus;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
 @Getter
 @Setter
-@RequiredArgsConstructor
+@NoArgsConstructor
+@AllArgsConstructor
+@Table(name = "order")
 public class Order {
 
-    // Fields
     @Id
-    @Column(name = "order_id", nullable = false)
-    private String orderId;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-    @NotNull
+    @Column(name = "order_id", nullable = false, unique = true)
+    private String orderNumber;
+
+    @ManyToOne
+    @JoinColumn(name = "table_id", nullable = false)
     private Table table;
 
-    @NotNull
+    @ManyToOne
+    @JoinColumn(name = "server_id", nullable = false)
     private Staff server;
 
-    @NotNull
-    private List<Order> items;
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Order> items = new ArrayList<>();
 
-    @NotNull
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private OrderStatus status;
 
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
 
-    @Column(name = "ready_at", nullable = false)
+    @Column(name = "ready_at")
     private LocalDateTime readyAt;
 
-    @Column(name = "served_at", nullable = false)
+    @Column(name = "served_at")
     private LocalDateTime servedAt;
 
-    @NotNull
-    private Map<String, String> modifiers;
-
-
-    public Order(String orderId, Table table, Staff server, List<Order> items, OrderStatus status, LocalDateTime createdAt, LocalDateTime readyAt, LocalDateTime servedAt, Map<String, String> modifiers) {
-        this.orderId = orderId;
-        this.table = table;
-        this.server = server;
-        this.items = items;
-        this.status = status;
-        this.createdAt = createdAt;
-        this.readyAt = readyAt;
-        this.servedAt = servedAt;
-        this.modifiers = modifiers;
-    }
-    
+    @ElementCollection
+    @CollectionTable(name = "order_modifiers", joinColumns = @JoinColumn(name = "order_id"))
+    @MapKeyColumn(name = "modifier_key")
+    @Column(name = "modifier_value")
+    private Map<String, String> modifiers = new HashMap<>();     
 
 
     @Override
     public String toString() {
         return String.format(
-            "order_id: %s, Table: %s, Server: %s, items: %s, status: %s, created_at: %s, ready_at: %s, served_at: %s, modifiers: %s",
-            orderId, table, server, items, status, createdAt, readyAt, servedAt, modifiers
+            "order_Number: %s, Table: %s, Server: %s, items: %s, status: %s, created_at: %s, ready_at: %s, served_at: %s, modifiers: %s",
+            orderNumber, table, server, items, status, createdAt, readyAt, servedAt, modifiers
         );
     }
     

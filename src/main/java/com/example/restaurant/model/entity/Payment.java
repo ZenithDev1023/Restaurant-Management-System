@@ -1,53 +1,56 @@
 package com.example.restaurant.model.entity;
 
+import java.util.ArrayList;
 import java.util.List;
 
-import org.antlr.v4.runtime.misc.NotNull;
-
+import com.example.restaurant.model.entity.Order;
 import com.example.restaurant.model.enums.PaymentMethod;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
+
 
 @Entity
 @Getter
 @Setter
-@RequiredArgsConstructor
+@NoArgsConstructor
+@AllArgsConstructor
+@Table(name = "payment")
 public class Payment {
 
-    // Fields
     @Id
-    @NotNull
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @OneToOne
+    @JoinColumn(name = "order_id", nullable = false)
     private Order order;
 
-    @NotNull
+    @Column(nullable = false)
     private double amount;
 
-    @NotNull
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private PaymentMethod method;
 
-    @NotNull
+    @Column(name = "tip_amount")
     private double tipAmount;
 
-    @Column(name = "split_with", nullable = false)
-    private List<Payment> splitWith;
 
-    @NotNull
+    @ManyToMany
+    @JoinTable(
+        name = "payment_splits",
+        joinColumns = @JoinColumn(name = "payment_id"),
+        inverseJoinColumns = @JoinColumn(name = "split_payment_id")
+    )
+    private List<Payment> splitWith = new ArrayList<>();
+
+    @Column(columnDefinition = "TEXT")
     private String receipt;
-
-
-    public Payment(Order order, double amount, PaymentMethod method, double tipAmount, List<Payment> splitWith, String receipt) {
-        this.order = order;
-        this.amount = amount;
-        this.method = method;
-        this.tipAmount = tipAmount;
-        this.splitWith = splitWith;
-        this.receipt = receipt;
-    }
 
     
     @Override

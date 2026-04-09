@@ -2,41 +2,46 @@ package com.example.restaurant.model.entity;
 
 import java.time.LocalDateTime;
 
-import org.antlr.v4.runtime.misc.NotNull;
-
 import com.example.restaurant.model.enums.TableStatus;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
+
 
 @Entity
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Table(name = "restaurant_table")
 public class Table {
 
     // Fields
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    @Column(name = "table_number", nullable = false)
-    private int tableNumber;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "table_number", nullable = false, unique = true)
+    private Integer tableNumber;
 
     @NotNull
     private Integer capacity;
 
-    @Column(name = "table_status")
+    @Enumerated(EnumType.STRING)
+    @Column(name = "table_status", nullable = false)
     private TableStatus status;
 
-
-    @Column(name = "current_order", nullable = false)
+    @OneToOne
+    @JoinColumn(name = "current_order_id", nullable = false)
     private Order currentOrder;
 
-    @Column(name = "current_server", nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "current_server_id", nullable = false)
     private Staff currentServer;
 
     @Column(name = "x_position", nullable = false)
@@ -44,16 +49,6 @@ public class Table {
 
     @Column(name = "y_position", nullable = false)
     private Integer yPosition;
-
-
-    public Table(int tableNumber, Integer capacity, TableStatus status, Order currentOrder, Staff currentServer, int xPosition, int yPosition) {
-        this.tableNumber = tableNumber;
-        this.capacity = capacity;
-        this.status = status;
-        this.currentOrder = currentOrder;
-        this.xPosition = xPosition;
-        this.yPosition = yPosition;
-    }
 
 
     @Override

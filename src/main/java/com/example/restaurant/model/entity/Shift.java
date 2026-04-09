@@ -1,31 +1,33 @@
 package com.example.restaurant.model.entity;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
-import org.antlr.v4.runtime.misc.NotNull;
+import com.example.restaurant.model.entity.Staff;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 
 @Entity
 @Getter
 @Setter
-@RequiredArgsConstructor
+@NoArgsConstructor
+@AllArgsConstructor
+@Table(name = "shift")
 public class Shift {
 
-    // Fields
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private int id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-    @NotNull
+    @ManyToOne
+    @JoinColumn(name = "staff_id", nullable = false)
     private Staff staff;
 
     @Column(name = "start_time", nullable = false)
@@ -34,26 +36,19 @@ public class Shift {
     @Column(name = "end_time", nullable = false)
     private LocalDateTime endTime;
 
-    @Column(name = "assigned_section", nullable = false)
-    private List<Table> assignedSection;
+    @ManyToMany
+    @JoinTable(
+        name = "shift_tables",
+        joinColumns = @JoinColumn(name = "shift_id"),
+        inverseJoinColumns = @JoinColumn(name = "table_id")
+    )
+    private List<Table> assignedSection = new ArrayList<>();
 
-    @Column(name = "orders_processed", nullable = false)
+    @Column(name = "orders_processed")
     private int ordersProcessed;
 
-    @Column(name = "total_sales", nullable = false)
+    @Column(name = "total_sales")
     private double totalSales;
-
-
-    public Shift(int id, Staff staff, LocalDateTime startTime, LocalDateTime endTime, List<Table> assignedSection, int ordersProcessed, double totalSales) {
-        this.id = id;
-        this.staff = staff;
-        this.startTime = startTime;
-        this.endTime = endTime;
-        this.assignedSection = assignedSection;
-        this.ordersProcessed = ordersProcessed;
-        this.totalSales = totalSales;
-    }
-
 
 
     @Override

@@ -1,57 +1,52 @@
 package com.example.restaurant.model.entity;
 
-import java.security.interfaces.DSAPrivateKey;
+import java.util.ArrayList;
 import java.util.List;
-
-import org.antlr.v4.runtime.misc.NotNull;
 
 import com.example.restaurant.model.enums.Role;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Table(name = "staff")
 public class Staff {
 
-    // Fields
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @NotBlank
     private String name;
 
     @NotNull
+    @Enumerated(EnumType.STRING)
     private Role role;
 
     @Column(name = "pin_code", nullable = false)
     private String pinCode;
 
-    @Column(name = "current_shift", nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "current_shift_id", nullable = false)
     private Shift currentShift;
 
-    @Column(name = "tables_served", nullable = false)
-    private List<Table> tablesServed;
+    @OneToMany(mappedBy = "currentServer")
+    private List<Table> tablesServed = new ArrayList<>();
 
-    @Column(name = "total_sales", nullable = false)
+    @Column(name = "total_sales")
     private double totalSales;
 
     @NotNull
     private double rating;
-
-
-
-    public Staff(String name, Role role, String pinCode, Shift currentShift, List<Table> tablesServed, double totalSales, double rating) {
-        this.name = name;
-        this.role = role;
-        this.pinCode = pinCode;
-        this.currentShift = currentShift;
-        this.tablesServed = tablesServed;
-        this.totalSales = totalSales;
-        this.rating = rating;
-    }
 
 
     @Override

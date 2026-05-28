@@ -1,11 +1,19 @@
 package com.example.restaurant.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
+import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
+
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.restaurant.model.entity.Order;
 import com.example.restaurant.service.KitchenService;
 
-@Controller
+@RestController
+@RequestMapping("/api/kitchen")
 public class KitchenController {
 
     private KitchenService kitchenService;
@@ -14,5 +22,12 @@ public class KitchenController {
     public KitchenController(KitchenService kitchenService) {
         this.kitchenService = kitchenService;
     }
+
+    @GetMapping("/all")
+    @PreAuthorize("hasAnyRole('ADMIN','PM', 'MANAGER')")
+    public List<Order> getAllOrders() {
+        return kitchenService.getAllKitchenOrders();
+    }
+
     
 }

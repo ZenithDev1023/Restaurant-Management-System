@@ -1,22 +1,19 @@
-package com.example.restaurant.dto;
+package com.example.restaurant.dto.request;
 
-
-
-import org.antlr.v4.runtime.misc.NotNull;
 
 import com.example.restaurant.model.enums.PaymentMethod;
 
-
+import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
 import lombok.Data;
-import lombok.Getter;
-import lombok.Setter;
 
-@Getter
-@Setter
+
 @Data
 @Builder
 public class PaymentRequestDTO {
+
+    @NotNull
+    private Long orderId;
 
     @NotNull
     private double amount;
@@ -24,7 +21,6 @@ public class PaymentRequestDTO {
     @NotNull
     private PaymentMethod method;
 
-    @NotNull
     private double tipAmount;
     
 }

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+    xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head>
+        <meta charset="utf-8">
+        <title>Order Page</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" th:href="@{/styles.css}">
+    </head>
+    <body>
+        <div class="navContainer" id="topNav">
+            <a href="/" class="navLogo">Nav Logo</a>
+
+            <div sec:authorize="isAuthenticated()">
+                <a href="/example1">Example 1</a>
+                <a href="/example2">Example 2</a>
+                <a href="/example3">Example 3</a>
+
+                <form method="POST" action="/logout">
+                    <button type="submit" class="logoutBtn">Log out</a>
+                </form>
+
+                <a href="/profile">
+                    <img src="" class="profileImg"/>
+                </a>
+            </div>
+
+            <div sec:authorize="!isAuthenticated()">
+                <a href="/auth/signup">Signup</a>
+                <a href="/auth/login">Login</a>
+            </div>
+        </div>
+        
+        <footer>
+            <div class="footer-container">
+                <div class="footer-section">
+                    <div sec:authorize="isAuthenticated()">
+                        <a href="/example1">Example 1</a>
+                        <a href="/example2">Example 2</a>
+                        <a href="/example3">Example 3</a>
+                        
+                        <form method="POST" action="/logout">
+                            <button type="submit" class="logoutBtn">Log out</a>
+                        </form>
+
+                        <a href="/profile">
+                            <img src="" class="profileImg"/>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <div sec:authorize="!isAuthenticated()">
+                        <a href="/auth/signup">Signup</a>
+                        <a href="/auth/login">Login</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        
+        <script src="" async defer></script>
+    </body>
+</html>

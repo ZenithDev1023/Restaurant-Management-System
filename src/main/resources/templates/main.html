@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+    xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head>
+        <meta charset="utf-8">
+        <title>Home Page</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" th:href="@{/styles.css}">
+        <link rel="stylesheet" th:href="@{/main.css}">
+    </head>
+    <body>
+        <div class="navContainer" id="topNav">
+            <a href="/" class="navLogo">FairManage</a>
+
+            <div sec:authorize="isAuthenticated() and hasAuthority('USER')">
+                <a href="/menu" class="navLink">Menu</a>
+                <a href="/reserve" class="navLink">Reserve</a>
+                <a href="/order" class="navLink">Order</a>
+
+                <a href="/profile">
+                    <img src="/images/148124B4-689D-4C5D-B0B6-B9966EB7467C.webp" class="profileImg"/>
+                </a>
+            </div>
+
+            <div sec:authorize="isAuthenticated() and hasAnyAuthority('ADMIN', 'PM', 'MANAGER', 'STAFF')">
+                <a href="/reservation" class="navLink">Reservations</a>
+                <a href="/orderItem" class="navLink">Orders</a>
+                <a href="/staff" class="navLink">Staff</a>
+            </div>
+
+            <div sec:authorize="!isAuthenticated()">
+                <a href="/auth/signup" class="navLink">Signup</a>
+                <a href="/auth/login" class="navLink">Login</a>
+            </div>
+        </div>
+
+
+        <div sec:authorize="!isAuthenticated()">
+
+            <div class="mainOuterContainer">
+                <div class="mainInnerContainer">
+                    
+                    <div class="heroSection">
+                        <h2 class="mainHeader">Welcome to FairManage</h2>
+                        <h4 class="mainHeaderSub">Your Complete Restaurant Management Solution</h4>
+
+                        <p class="mainHeaderPara">Streamline your dining experience with our all-in-one platform. Whether you're a customer looking to enjoy a great meal or a staff member managing daily operations, FairManage makes everything simple and efficient.</p>
+                    </div>
+
+                    <div class="featureSection">
+                        <h2 class="mainHeader">Browse Our Menu<h2>
+                        <p class="mainHeaderPara">Explore our delicious dishes, check ingredients, and plan your perfect meal. From appetizers to desserts, we have something for everyone.</p>
+
+                        <h2 class="mainHeader">Reserve a Table<h2>
+                        <p class="mainHeaderPara">Book your favorite table for any occasion - birthdays, anniversaries, business meetings, or casual dinners. Choose your preferred date, time, and party size.</p>
+
+                        <h2 class="mainHeader">Place Orders<h2>
+                        <p class="mainHeaderPara">Order online for pickup or delivery. Track your order in real-time and never wait in line again.</p>
+
+                        <h2 class="mainHeader">Manage Your Profile<h2>
+                        <p class="mainHeaderPara">View your order history, manage upcoming reservations, update personal information, and earn loyalty rewards.</p>
+                    </div>
+
+                    <div class="listSection">
+                        <ul>
+                            <li class="listElem"><strong>Easy Ordering</strong> - Browse, click, and enjoy. Our intuitive interface makes ordering a breeze.</li>
+                            <li class="listElem"><strong>Instant Confirmation</strong> - Get immediate confirmation for orders and reservations.</li>
+                            <li class="listElem"><strong>Flexible Options</strong> - Dine in, take out, or delivery - choose what works best for you.</li>
+                            <li class="listElem"><strong>Secure Payments</strong> - Your transactions are safe and secure with our encrypted payment system.</li>
+                        </ul>
+                    </div>
+    
+    
+                    <div class="listSection">
+                        <ul>
+                            <li class="listElem"><strong>User-Friendly Interface</strong> -  Clean, modern design that's easy to navigate.</li>
+                            <li class="listElem"><strong>Real-Time Updates</strong> - Live status updates for orders and reservations.</li>
+                            <li class="listElem"><strong>24/7 Accessibility</strong> - Access your account anytime, anywhere.</li>
+                            <li class="listElem"><strong>Dedicated Support</strong> - Our team is always here to help.</li>
+                        </ul>
+                    </div>
+    
+                    <div class="heroSection">
+                        <h2 class="mainHeader">Ready to get started?</h2>
+                        <h4 class="mainHeaderSub">Join thousands of satisfied customers and staff members who use FairManage every day. Sign up today and experience the future of restaurant management.</h4>
+    
+                        <p class="mainHeaderPara">Create your account now - it's free and takes less than a minute!</p>
+                    </div>
+                </div>
+            </div>
+            
+
+
+            <footer>
+                <div class="footer-container">
+
+                    <div class="footer-section">
+                        <div sec:authorize="isAuthenticated() and hasAuthority('USER')">
+                            <a href="/menu">Menu</a>
+                            <a href="/reserve">Reserve</a>
+                            <a href="/order">Order</a> 
+                        
+                            <a href="/profile">
+                                <img src="/images/148124B4-689D-4C5D-B0B6-B9966EB7467C.webp" class="profileImg"/>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="footer-section">
+                        <div sec:authorize="isAuthenticated() and hasAnyAuthority('ADMIN', 'PM', 'MANAGER', 'STAFF')">
+                            <a href="/reservation">Reservations</a>
+                            <a href="/orderItem">Orders</a>
+                            <a href="/staff">Staff</a>
+                        </div>
+                    </div>
+
+
+                    <div class="footer-section">
+                        <div sec:authorize="!isAuthenticated()">
+                            <a href="/auth/signup">Signup</a>
+                            <a href="/auth/login">Login</a>
+                        </div>
+                    </div>
+                
+                </div>
+            </footer>
+        
+        <script src="" async defer></script>
+    </body>
+</html>

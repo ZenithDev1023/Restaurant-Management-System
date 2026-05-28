@@ -1,7 +1,6 @@
 package com.example.restaurant.model.enums;
 
 import lombok.Getter;
-import lombok.Setter;
 
 @Getter
 public enum TableStatus {
@@ -12,7 +11,5 @@ public enum TableStatus {
 
     TableStatus(String name) {
         this.name = name;
-    }
-
-    
+    }    
 }

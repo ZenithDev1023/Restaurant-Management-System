@@ -16,10 +16,10 @@ public interface PaymentRepository extends JpaRepository<Payment, Long> {
     Optional<Payment> findByOrder(Order order);
 
     void deleteByOrder(Order order);
-    void deleteByPaymentMethod(PaymentMethod method);
+    void deleteByMethod(PaymentMethod method);
     void deleteByTipAmount(double tipAmount);
 
     List<Payment> findByAmount(double amount);
-    List<Payment> findByPaymentMethod(PaymentMethod method);
+    List<Payment> findByMethod(PaymentMethod method);
     List<Payment> findByTipAmount(double tipAmount);
 }

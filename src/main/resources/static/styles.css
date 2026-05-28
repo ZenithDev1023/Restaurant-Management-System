@@ -1,0 +1,328 @@
+body {
+    background: linear-gradient(45deg, black, rgb(0, 0, 175), black);
+    height: auto;
+    min-height: 100vh;
+    margin: 0;
+    padding-top: 100px;
+    display: flex;
+    flex-direction: column;
+}
+
+.navContainer {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    text-align: left;
+    gap: 1rem;
+    background: rgba(0,0,0,0.9);
+    box-shadow: 0px 2px 20px rgba(0,0,0,0.5);
+    border-bottom: 1px solid rgba(0, 0, 175, 0.5);
+    backdrop-filter: blur(10px);
+    padding: 2em 2em;
+    position: fixed;
+    top: 0;
+    left: 0;
+    justify-content: left;
+    margin-left: 0;
+    width: 100%;
+
+}
+
+.navLogo {
+    font-size: 2.4rem;
+    color: #4da6ff;
+    font-weight: bold;
+}
+
+.navContainer a {
+    text-decoration: none;
+    color: #e0e0ff;
+    letter-spacing: 0.06rem;
+    margin-right: 2em;
+    transition: transform 0.5s ease;
+    font-weight: 500;
+    padding: 0em 0.8em;
+    background: transparent;
+    outline: none;
+    border: none;
+    line-height: 60px;
+    font-size: 1.2rem;
+    transition: transform 0.8s ease;
+    transform: translateX(20px);
+}
+
+.navContainer a:hover {
+    color: #4da6ff;
+    text-shadow: 0, 0, 5px rgba(0,0, 255, 0.5);
+}
+
+.navLink {
+    color: #ffffff;
+    font-weight: 400;
+    font-size: 1rem;
+}
+
+.navLink:hover {
+    color: #4da6ff;
+    font-size: 1.2rem;
+}
+
+
+.profileImg {
+    width: 2.5em;
+    border-radius: 20px;
+    position: relative;
+}
+
+
+.logoutContainer {
+
+}
+
+
+
+
+.outerContainer {
+    padding: 2em;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    display: flex;
+    flex: 1;
+}
+
+.login-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 400px;
+    padding: 40px;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.5);
+    box-sizing: border-box;
+    box-shadow: 0 15px 25px rgba(0,0,0,0.6);
+    border-radius: 10px;
+}
+
+
+.login-box h2 {
+    margin: 0, 0, 30px;
+    padding: 0;
+    color: #fff;
+    text-align: center;
+}
+
+.login-box .user-box {
+    position: relative;
+}
+
+.login-box .user-box input {
+    width: 100%;
+    padding: 10px 0;
+    font-size: 16px;
+    color: #fff;
+    margin-bottom: 30px;
+    border: none;
+    border-bottom: 1px solid #fff;
+    outline: none;
+    background: transparent;
+}
+
+.login-box .user-box label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 10px 0;
+    font-size: 16px;
+    color: #fff;
+    pointer-events: none;
+    transition: 0.5s;
+}
+
+.login-box .user-box input:focus ~ label,
+.login-box .user-box input:valid ~ label {
+    top: -20px;
+    left: 0;
+    color: #03e9f4;
+    font-size: 12px;
+}
+
+.login-box form a {
+    position: relative;
+    display: inline-block;
+    padding: 10px 20px;
+    color: #03e9f4;
+    font-size: 16px;
+    text-decoration: none;
+    text-transform: uppercase;
+    overflow: hidden;
+    transition: 0.5s;
+    margin-top: 40px;
+    letter-spacing: 4px;
+}
+
+
+.error-message {
+    color: red;
+    font-size: 1.2rem;
+}
+
+
+.resendContainer {
+    margin-top: 2em;
+    color: white;
+    border-top: 1px solid #fff;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    justify-content: left;
+    text-align: left;
+    display: block;
+}
+
+.resendText {
+    font-size: 0.9em;
+}
+
+.resendBtn {
+    background-color: white;
+    padding: 1em;
+    font-size: 0.6rem;
+    font-weight: bold;
+    border-radius: 12px;
+    transition: transform 0.5s ease;
+}
+
+.resendBtn:hover {
+    background-color: #03e9f4;
+    transform: translateY(10px)
+}
+
+
+
+.submitBtn {
+    color: black;
+    font-size: 0.8rem;
+    width: fit-content;
+    padding: 0.8em 1.6em;
+    background-color: white;
+    border-radius: 12px;
+    transition: transform 0.5s ease;
+    font-weight: bold;
+
+}
+
+.submitBtn:hover {
+    background-color: #03e9f4;
+    color: white;
+    transform: translateY(-10px);
+    box-shadow: 0px 2px 4px 2px rgba(0,0,0,0.4);
+}
+
+
+footer {
+    flex-shrink: 0;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    padding: 2em 2.8em;
+    width: 100%;
+    border: 1px solid black;
+    justify-content: space-evenly;
+    background: rgba(0,0,0,0.9);
+    box-shadow: 0px 2px 20px rgba(0,0,0,0.5);
+    backdrop-filter: blur(10px);
+}
+
+.footer-container a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+    letter-spacing: 0.04rem;
+    margin-right: 2em;
+    transition: transform 0.4s ease;
+    padding: 0.2em 1em;
+}
+
+.footer-section {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+
+}
+
+
+
+@media screen and (max-width: 768px) {
+
+    .navContainer {
+        gap: 0;
+    }
+
+    .navContainer a {
+        font-size: 0.9rem;
+    }
+
+    .navContainer a:hover {
+        font-size: 0.9rem;
+    }
+
+
+
+    .footer-section a {
+        font-size: 0.8rem;
+        gap: 0;
+    }
+    
+}
+
+.mainOuterContainer {
+    flex: 1;
+    margin-top: 2em;
+}
+.mainInnerContainer {
+    padding: 2em;
+    color: #fff;
+
+}
+
+.heroSection {
+    border-bottom: 1px dashed #ccc;
+}
+
+.mainHeader {
+    font-size: 2.4rem;
+    font-weight: 500;
+    letter-spacing: 0.04rem;
+}
+
+.mainHeaderSub {
+    font-weight: 500;
+    font-size: 1.4rem;
+}
+
+.mainHeaderPara {
+    font-size: 1.2rem;
+}
+
+.featureSection {
+}
+
+
+.listSection {
+    border-bottom: 1px dashed #ccc;
+}
+
+
+.listElem {
+    font-size: 1rem;
+    letter-spacing: 0.04rem;
+    margin-bottom: 1.2rem;
+}
+
+
+
+

@@ -4,14 +4,15 @@ import lombok.Getter;
 
 @Getter
 public enum Role {
-    WORKER("Worker"),
+    USER("User"),
+    ADMIN("Admin"),
+    PM("Pm"),
     MANAGER("Manager"),
-    ADMIN("Admin");
+    STAFF("Staff");
 
-    private String name;
+    private String type;
 
-    Role(String name) {
-        this.name = name;
+    Role(String type) {
+        this.type = type;
     }
-    
 }

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+    xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head>
+        <meta charset="utf-8">
+        <title>Verification Page</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" th:href="@{/styles.css}">
+    </head>
+    <body>
+        <div class="navContainer" id="topNav">
+            <a href="/" class="navLogo">Nav Logo</a>
+
+            <div sec:authorize="isAuthenticated()">
+                <a href="/example1">Example 1</a>
+                <a href="/example2">Example 2</a>
+                <a href="/example3">Example 3</a>
+
+                <a href="/profile">
+                    <img src="" class="profileImg"/>
+                </a>
+            </div>
+
+            <div sec:authorize="!isAuthenticated()">
+                <a href="/auth/signup">Signup</a>
+                <a href="/auth/login">Login</a>
+            </div>
+        </div>
+
+
+        <div class="outerContainer">
+            <div class="innerContainer">
+
+                <div class="login-box">
+                    <h2>Verification</h2>
+                    <form action="/auth/verify" method="POST">
+                        <input type="hidden" name="email" th:value="${email}"/>
+
+                        <div class="user-box">
+                            <input type="password" name="verificationCode" required/>
+                            <label>Verification code</label>
+                        </div>
+
+                        <button type="submit" class="submitBtn">Verify</button>
+                    </form>
+                    
+                    <form action="/auth/resend" method="POST">
+
+                        <div th:if="${error}" class="error-message" th:text="${error}"></div>
+
+                        <div class="resendContainer">
+                            <input type="hidden" name="email" th:value="${email}"/>
+                            <p class="resendText">Didn't receive the code? request for a new one here:</p>
+                            <button type="submit" class="resendBtn">Resend Code</button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    
+
+
+        <footer>
+            <div class="footer-container">
+                <div class="footer-section">
+                    <div sec:authorize="isAuthenticated()">
+                        <a href="/example1">Example 1</a>
+                        <a href="/example2">Example 2</a>
+                        <a href="/example3">Example 3</a>
+
+                        <a href="/profile">
+                            <img src="" class="profileImg"/>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <div sec:authorize="!isAuthenticated()">
+                        <a href="/auth/signup">Signup</a>
+                        <a href="/auth/login">Login</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        
+        <script src="" async defer></script>
+    </body>
+</html>

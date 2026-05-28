@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+    xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head>
+        <meta charset="utf-8">
+        <title>Signup Page</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" th:href="@{/styles.css}">
+    </head>
+    <body>
+        <div class="navContainer" id="topNav">
+            <a href="/" class="navLogo">Nav Logo</a>
+
+            <div sec:authorize="isAuthenticated()">
+                <a href="/example1">Example 1</a>
+                <a href="/example2">Example 2</a>
+                <a href="/example3">Example 3</a>
+
+                <a href="/profile">
+                    <img src="" class="profileImg"/>
+                </a>
+            </div>
+
+            <div sec:authorize="!isAuthenticated()">
+                <a href="/auth/signup">Signup</a>
+                <a href="/auth/login">Login</a>
+            </div>
+        </div>
+
+
+        <div class="outerContainer">
+            <div class="innerContainer">
+
+                <div class="login-box">
+                    <h2>Sign up</h2>
+                    <form action="/auth/signup" method="POST">
+
+                        <div th:if="${error}" class="error-message" th:text="${error}"></div>
+
+                        <div class="user-box">
+                            <input type="text" name="username" required/>
+                            <label>Username</label>
+                        </div>
+
+                        <div class="user-box">
+                            <input type="email" name="email" required/>
+                            <label>Email:</label>
+                        </div>
+
+                        <div class="user-box">
+                            <input type="password" name="password" required/>
+                            <label>Password:</label>
+                        </div>
+                        
+                        <button type="submit" class="submitBtn">Sign up</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-container">
+                <div class="footer-section">
+                    <div sec:authorize="isAuthenticated()">
+                        <a href="/example1">Example 1</a>
+                        <a href="/example2">Example 2</a>
+                        <a href="/example3">Example 3</a>
+
+                        <a href="/profile">
+                            <img src="" class="profileImg"/>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <div sec:authorize="!isAuthenticated()">
+                        <a href="/auth/signup">Signup</a>
+                        <a href="/auth/login">Login</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        
+        <script src="" async defer></script>
+    </body>
+</html>

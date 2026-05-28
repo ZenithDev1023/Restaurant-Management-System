@@ -44,15 +44,11 @@ public class MenuService {
 
     @Transactional(readOnly = true)
     @PreAuthorize("hasRole('WORKER')")
-    public List<MenuItem> getByPreperationTime(int preperationTime) {
-        return menuItemRepository.findByPreperationTime(preperationTime);
+    public List<MenuItem> getByPreperationTime(int preparationTime) {
+        return menuItemRepository.findByPreparationTime(preparationTime);
     }
 
-    @Transactional(readOnly = true)
-    @PreAuthorize("hasRole('WORKER')")
-    public List<MenuItem> getByIngredients(Set<String> ingredients) {
-        return menuItemRepository.findByIngredients(ingredients);
-    }
+    
 
     @Transactional(readOnly = true)
     @PreAuthorize("hasRole('WORKER')")
@@ -77,7 +73,7 @@ public class MenuService {
         item.setName(updatedMenuItem.getName());
         item.setCategory(updatedMenuItem.getCategory());
         item.setPrice(updatedMenuItem.getPrice());
-        item.setPreperationTime(updatedMenuItem.getPreperationTime());
+        item.setPreparationTime(updatedMenuItem.getPreparationTime());
         item.setIngredients(updatedMenuItem.getIngredients());
         item.setAvailable(updatedMenuItem.isAvailable());
         item.setTimesOrdered(updatedMenuItem.getTimesOrdered());
@@ -120,8 +116,8 @@ public class MenuService {
 
     @Transactional
     @PreAuthorize("hasRole('ADMIN')")
-    public void deleteByPreperationTime(int preperationTime) {
-        menuItemRepository.deleteByPreperationTime(preperationTime);
+    public void deleteByPreperationTime(int preparationTime) {
+        menuItemRepository.deleteByPreparationTime(preparationTime);
     }
 
     @Transactional

@@ -7,11 +7,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.bind.annotation.RequestBody;
 
-import com.example.restaurant.model.entity.Shift;
 import com.example.restaurant.model.entity.Staff;
-import com.example.restaurant.model.entity.Table;
 import com.example.restaurant.model.enums.Role;
 import com.example.restaurant.repository.ShiftRepository;
 import com.example.restaurant.repository.StaffRepository;
@@ -27,6 +24,17 @@ public class StaffService {
     public StaffService(StaffRepository staffRepository, ShiftRepository shiftRepository) {
         this.staffRepository = staffRepository;
         this.shiftRepository = shiftRepository;
+    }
+
+
+    public Staff registerStaff(Staff staff) {
+        return staffRepository.save(staff);
+    }
+
+    @Transactional
+    @PreAuthorize("hasAnyRole('Admin', 'Pm', 'Dev')")
+    public List<Staff> getAll() {
+        return staffRepository.findAll();
     }
 
 
@@ -48,13 +56,6 @@ public class StaffService {
         return staffRepository.findByRating(rating);
     }
 
-    @Transactional(readOnly = true)
-    @PreAuthorize("hasRole('MANAGER')")
-    public List<Staff> getByTablesServed(List<Table> tables) {
-        Shift assignedSection = shiftRepository.findByAssignedSection(tables);
-
-        return staffRepository.findByAssignedSectionAndTables(assignedSection, tables);
-    }
 
     @Transactional(readOnly = true) 
     @PreAuthorize("hasRole('MANAGER')")
@@ -91,12 +92,6 @@ public class StaffService {
     @Transactional
     @PreAuthorize("hasRole('ADMIN')")
     public void deleteByName(String name) {
-
-        boolean shifts = shiftRepository.hasShiftsLeft(name);
-        if (shifts) {
-            throw new RuntimeException("Cannot delete a Worker who has shifts left");
-        }
-
         staffRepository.deleteByName(name);
     }
 

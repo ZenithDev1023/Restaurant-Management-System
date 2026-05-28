@@ -4,7 +4,6 @@ import lombok.Getter;
 
 @Getter
 public enum MenuCategory {
-    
     APPETIZER("Appetizer", "Small plates before main course", "Wings, Spring Rolls, Nachos, Calamari"),
     SOUP("Soup", "Hot or cold soups", "Tomato Soup, Clam Chowder, Miso"),
     SALAD("Salad", "Greens and vegetable dishes", "Caesar Salad, Garden Salad, Greek Salad"),

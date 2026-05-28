@@ -7,6 +7,7 @@ import java.util.Set;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.example.restaurant.model.entity.MenuItem;
+import com.example.restaurant.model.entity.Order;
 import com.example.restaurant.model.enums.MenuCategory;
 
 public interface MenuItemRepository extends JpaRepository<MenuItem, Long> {
@@ -15,7 +16,7 @@ public interface MenuItemRepository extends JpaRepository<MenuItem, Long> {
 
     void deleteByCategory(MenuCategory category);
     void deleteByPrice(double price);
-    void deleteByPreperationTime(int preperationTime);
+    void deleteByPreparationTime(int preparationTime);
     void deleteByIngredients(Set<String> ingredients);
     void deleteByIsAvailable(boolean isAvailable);
     void deleteByTimesOrdered(int timesOrdered);
@@ -26,8 +27,11 @@ public interface MenuItemRepository extends JpaRepository<MenuItem, Long> {
 
     List<MenuItem> findByCategory(MenuCategory category);
     List<MenuItem> findByPrice(double price);
-    List<MenuItem> findByPreperationTime(int preperationTime);
-    List<MenuItem> findByIngredients(Set<String> ingredients);
+    List<MenuItem> findByPreparationTime(int preparationTime);
     List<MenuItem> findByIsAvailable(boolean isAvailable);
     List<MenuItem> findByTimesOrdered(int timesOrdered);
+
+
+    // Order Service
+    List<Order> findByIngredients(Set<String> ingredients);
 }
